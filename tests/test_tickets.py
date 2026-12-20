@@ -37,4 +37,6 @@ def test_list_filters_by_status(client):
 
     response = client.get("/api/v1/tickets?ticket_status=open")
     assert len(response.json()) == 2
+    response = client.get("/api/v1/tickets?ticket_status=resolved")
+    assert len(response.json()) == 0
     
