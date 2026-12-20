@@ -1,8 +1,12 @@
-from fastapi import APIRouter, HTTPException, status
-from app.dependencies import TicketServiceDep
+from fastapi import APIRouter, Depends, HTTPException, status
+from app.dependencies import TicketServiceDep, get_current_user
 from app.schemas.ticket import TicketCreate, TicketRead, TicketStatus
 
-router = APIRouter(prefix="/tickets", tags=["tickets"])
+router = APIRouter(
+    prefix="/tickets",
+    tags=["tickets"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.post("", response_model=TicketRead, status_code=status.HTTP_201_CREATED)
