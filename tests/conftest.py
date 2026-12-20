@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.db.session import Base, get_db
 from app.main import app
-from app.models import ticket  # noqa: F401
+from app.models import ticket,user  # noqa: F401
 
 TEST_DATABASE_URL = os.getenv(
     "TEST_DATABASE_URL",
@@ -34,3 +34,17 @@ def client():
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+    
+@pytest.fixture()
+def auth_client(client):
+    client.post(
+        "/api/v1/auth/register",
+        json={"email": "test@example.com", "password": "password123"},
+    )
+    response = client.post(
+        "/api/v1/auth/login",
+        data={"username": "test@example.com", "password": "password123"},
+    )
+    token = response.json()["access_token"]
+    client.headers["Authorization"] = f"Bearer {token}"
+    return client

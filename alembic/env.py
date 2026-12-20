@@ -10,7 +10,7 @@ from alembic import context
 config = context.config
 from app.core.config import get_settings
 from app.db.session import Base
-from app.models import ticket  # noqa: F401  (import registers the Ticket table)
+from app.models import ticket,user  # noqa: F401  (import registers the Ticket table)
 
 config.set_main_option("sqlalchemy.url", get_settings().database_url)
 # Interpret the config file for Python logging.
