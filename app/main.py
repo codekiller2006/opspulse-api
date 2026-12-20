@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.core.config import get_settings
-from app.routers import health, tickets
+from app.routers import health, tickets,auth
 
 
 def create_app() -> FastAPI:
@@ -8,6 +8,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title=settings.app_name)
     app.include_router(health.router, prefix=settings.api_v1_prefix)
     app.include_router(tickets.router, prefix=settings.api_v1_prefix)
+    app.include_router(auth.router, prefix=settings.api_v1_prefix)
     return app
 
 

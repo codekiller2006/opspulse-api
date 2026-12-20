@@ -16,3 +16,12 @@ def get_ticket_service(db: DbDep) -> TicketService:
 
 
 TicketServiceDep = Annotated[TicketService, Depends(get_ticket_service)]
+
+from app.services.user_service import UserService
+
+
+def get_user_service(db: DbDep) -> UserService:
+    return UserService(db)
+
+
+UserServiceDep = Annotated[UserService, Depends(get_user_service)]
