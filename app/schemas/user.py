@@ -22,3 +22,7 @@ class UserRead(BaseModel):
     role: UserRole
     is_active: bool
     created_at: datetime
+    
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

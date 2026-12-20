@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.security import hash_password
+from app.core.security import hash_password,verify_password
 from app.models.user import User
 from app.schemas.user import UserCreate
 
@@ -31,4 +31,12 @@ class UserService:
             self.db.rollback()
             raise EmailAlreadyRegisteredError
         self.db.refresh(user)
+        return user
+    
+    def authenticate(self, email: str, password: str) -> User | None:
+        user = self.get_by_email(email)
+        if user is None or not user.is_active:
+            return None
+        if not verify_password(password, user.hashed_password):
+            return None
         return user
