@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Enum, Index, String, Text, func
+from sqlalchemy import DateTime, Enum, ForeignKey, Index, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
@@ -25,7 +25,10 @@ class Ticket(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
-
+    owner_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+    )
     __table_args__ = (
         Index("ix_tickets_status_created_at", "status", "created_at"),
     )
