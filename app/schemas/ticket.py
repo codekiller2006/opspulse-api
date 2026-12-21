@@ -24,6 +24,7 @@ class TicketCreate(BaseModel):
 class TicketRead(TicketCreate):
     model_config = ConfigDict(from_attributes=True)
     
+    owner_id: int
     id: int
     status: TicketStatus
     created_at: datetime
