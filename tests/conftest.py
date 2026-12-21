@@ -48,3 +48,19 @@ def auth_client(client):
     token = response.json()["access_token"]
     client.headers["Authorization"] = f"Bearer {token}"
     return client
+
+@pytest.fixture()
+def make_user_headers(client):
+    def _make(email: str, password: str = "password123") -> dict[str, str]:
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": password},
+        )
+        response = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": password},
+        )
+        token = response.json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    return _make
