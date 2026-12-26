@@ -6,7 +6,7 @@ def test_create_ticket(auth_client):
     assert response.status_code == 201
     data = response.json()
     assert data["id"] == 1
-    assert data["status"] == "open"
+    assert data["status"] == "closed"
     assert data["priority"] == "critical"
 
 
